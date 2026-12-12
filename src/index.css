@@ -1,0 +1,170 @@
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-page: #f2f7fa;
+  --bg-surface: rgba(255, 255, 255, 0.84);
+  --bg-surface-elevated: rgba(255, 255, 255, 0.94);
+  --bg-subcard: rgba(232, 242, 248, 0.82);
+  --text-main: #0b1d2e;
+  --text-muted: rgba(11, 29, 46, 0.68);
+  --border-subtle: rgba(11, 29, 46, 0.12);
+  --panel-shadow: 0 20px 48px -22px rgba(11, 29, 46, 0.18);
+  --chart-grid: rgba(11, 29, 46, 0.1);
+  --chart-axis: rgba(11, 29, 46, 0.62);
+}
+
+[data-theme='dark'] {
+  --bg-page: #07131f;
+  --bg-surface: rgba(14, 34, 51, 0.82);
+  --bg-surface-elevated: rgba(16, 40, 60, 0.9);
+  --bg-subcard: rgba(7, 19, 31, 0.68);
+  --text-main: #eaf6f6;
+  --text-muted: rgba(234, 246, 246, 0.7);
+  --border-subtle: rgba(234, 246, 246, 0.12);
+  --panel-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.8);
+  --chart-grid: rgba(234, 246, 246, 0.08);
+  --chart-axis: rgba(234, 246, 246, 0.55);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    font-family: 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif;
+    transition: background-color 300ms ease, color 300ms ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: 'Space Grotesk', 'Noto Sans Devanagari', system-ui, sans-serif;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.bg-subcard {
+  background-color: var(--bg-subcard);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.border-subtle {
+  border-color: var(--border-subtle);
+}
+
+/* Soft glass panels */
+.glass-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--panel-shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition: background-color 280ms ease, border-color 280ms ease, box-shadow 280ms ease;
+}
+
+.glass-panel-elevated {
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--panel-shadow);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  transition: background-color 280ms ease, border-color 280ms ease, box-shadow 280ms ease;
+}
+
+/* Leaflet adaptive theming */
+.leaflet-container {
+  background: var(--bg-page) !important;
+  font-family: 'Inter', system-ui, sans-serif !important;
+}
+
+[data-theme='dark'] .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(195deg) brightness(90%) contrast(92%) saturate(65%);
+}
+
+[data-theme='dark'] .leaflet-popup-content-wrapper,
+[data-theme='dark'] .leaflet-popup-tip {
+  background: #0e2233 !important;
+  color: #eaf6f6 !important;
+  border: 1px solid rgba(234, 246, 246, 0.14);
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #ffffff !important;
+  color: #0b1d2e !important;
+  border: 1px solid rgba(11, 29, 46, 0.12);
+  box-shadow: 0 14px 35px rgba(11, 29, 46, 0.18) !important;
+}
+
+/* Scrollbar utilities */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.dark-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(2, 132, 199, 0.35) transparent;
+}
+.dark-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.dark-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.dark-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(2, 132, 199, 0.35);
+  border-radius: 9999px;
+}
+
+/* Custom subtle range slider for the 72h Forecast scrubber */
+input[type='range'].sky-scrubber {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].sky-scrubber::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--border-subtle);
+}
+
+input[type='range'].sky-scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 22px;
+  width: 22px;
+  border-radius: 9999px;
+  background: #059669;
+  border: 3px solid #ffffff;
+  margin-top: -7px;
+  box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.22);
+  transition: transform 150ms ease;
+}
+
+input[type='range'].sky-scrubber::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
